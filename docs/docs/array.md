@@ -53,7 +53,7 @@ Array.findIndex(array, (x) => x === undefined)
 
 Performs a binary search on the array.
 
-Returns the index of the item if there's an exact match, return the index of the first superior value if not. Return `-1` if the array is empty.
+Returns the index of the item if there's an exact match, return the index of the first inferior value if not. Return `-1` if the array is empty.
 
 ```ts title="Examples"
 const index = Array.binarySearchBy(array, "my value")
