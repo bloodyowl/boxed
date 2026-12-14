@@ -74,33 +74,23 @@ const defaultCompare = <A>(a: A, b: A) => {
 
 export const binarySearchBy = <A>(
   sortedArray: ReadonlyArray<A>,
-  key: A,
+  value: A,
   compare = defaultCompare,
 ) => {
   if (sortedArray.length === 0) {
     return -1
   }
   let low = 0
-  let high = sortedArray.length - 1
-  while (true) {
-    let mid = (low + (high - low) / 2) | 0
-    if (mid === low || mid === high) {
-      return high
-    }
-    let midItem = sortedArray[mid] as A
-    let diff = compare(key, midItem)
-    if (diff === 0) {
-      return mid
-    }
-    if (diff > 0) {
-      low = mid
-      continue
-    }
-    if (diff < 0) {
+  let high = sortedArray.length
+  while (low < high) {
+    const mid = (low + high) >>> 1
+    if (compare(value, sortedArray[mid]) > 0) {
+      low = mid + 1
+    } else {
       high = mid
-      continue
     }
   }
+  return Math.min(low, sortedArray.length - 1)
 }
 
 export { unzip, zip } from "./ZipUnzip"
